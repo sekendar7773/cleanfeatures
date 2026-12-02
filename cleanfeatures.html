@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cleanfeatures — মিনিমালিস্ট আর্টিজান সিরামিক ফুলদানি</title>
+    
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali for clean Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        brand: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        sand: '#F2EDE4',
+                        charcoal: '#242422',
+                        muted: '#6E6B64',
+                        terracotta: '#C86D51',
+                        sage: '#7A8B7C',
+                        slate: '#4A525A',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(36, 36, 34, 0.06)',
+                        'card': '0 4px 20px -2px rgba(36, 36, 34, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and transitions */
+        body {
+            background-color: #FAF8F5;
+            color: #242422;
+            overflow-x: hidden;
+        }
+        
+        .vase-transition {
+            transition: fill 0.5s cubic-bezier(0.4, 0, 0.2, 1), stop-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s ease;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D0C4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8B0A0;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+    <!-- ==================== 1. CLEAN NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-alabaster/85 backdrop-blur-md border-b border-charcoal/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Name -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta group-hover:scale-125 transition-transform"></span>
+                <span class="font-brand text-xl sm:text-2xl font-bold tracking-tight text-charcoal">
+                    clean<span class="font-normal text-muted">features</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-base font-medium text-muted">
+                <a href="#features" class="hover:text-charcoal transition-colors">বৈশিষ্ট্য</a>
+                <a href="#showcase" class="hover:text-charcoal transition-colors">কালার ও গ্যালারি</a>
+                <a href="#reviews" class="hover:text-charcoal transition-colors">রিভিউ</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="flex items-center gap-3">
+                <a href="#order" class="bg-charcoal hover:bg-terracotta text-alabaster text-sm sm:text-base font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow">
+                    অর্ডার করুন
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="মেনু খুলুন" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sand transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-charcoal/10 px-6 py-4 space-y-3">
+            <a href="#features" class="block py-2 text-base font-medium text-charcoal hover:text-terracotta">বৈশিষ্ট্য</a>
+            <a href="#showcase" class="block py-2 text-base font-medium text-charcoal hover:text-terracotta">কালার ও গ্যালারি</a>
+            <a href="#reviews" class="block py-2 text-base font-medium text-charcoal hover:text-terracotta">রিভিউ</a>
+            <a href="#order" class="block py-2 text-base font-semibold text-terracotta">অর্ডার করুন →</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand text-charcoal/80 text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-sage"></span>
+                        হাতে তৈরি প্রিমিয়াম আর্টিজান কালেকশন
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-charcoal leading-[1.2] tracking-tight">
+                        আপনার ঘরের কোণে <br class="hidden sm:inline">
+                        <span class="text-terracotta">সৌন্দর্যের</span> শান্ত স্পর্শ
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        খাঁটি সিরামিক মাটি আর দক্ষ কারিগরের ছোঁয়ায় তৈরি আমাদের মিনিমালিস্ট ফুলদানি। তাজা কিংবা শুকনো ফুল—যেকোনো সাজেই আপনার লিভিং রুম বা অফিস ডেস্ককে দেবে এক অনন্য আভিজাত্য।
+                    </p>
+
+                    <!-- Price & CTA -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+                        <div class="flex items-baseline gap-2.5">
+                            <span class="text-3xl sm:text-4xl font-bold text-charcoal">৳১,৪৫০</span>
+                            <span class="text-base text-muted line-through">৳১,৮৫০</span>
+                        </div>
+
+                        <a href="#order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-terracotta text-alabaster text-lg font-medium px-8 py-3.5 rounded-full transition-all duration-300 shadow-soft">
+                            <span>এখনই অর্ডার করুন</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Trust Micro-badges -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-muted">
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            ক্যাশ অন ডেলিভারি
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            সারা বাংলাদেশে হোম ডেলিভারি
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            শতভাগ ওয়াটারপ্রুফ ম্যাট ফিনিশ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Illustration (High-Aesthetic Custom SVG Vase + Botanicals) -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square bg-sand/70 rounded-[2.5rem] p-8 flex items-center justify-center shadow-soft border border-charcoal/5">
+                        <!-- Decorative Subtle Arch -->
+                        <div class="absolute inset-6 rounded-t-full bg-alabaster/70 pointer-events-none"></div>
+                        
+                        <!-- Hero Vase SVG -->
+                        <svg viewBox="0 0 360 400" class="relative z-10 w-full h-full max-h-[360px] animate-float drop-shadow-xl" aria-label="মিনিমালিস্ট সিরামিক ফুলদানি">
+                            <defs>
+                                <linearGradient id="heroVaseGrad" x1="0%" y1="0%" x2="100%" y2="20%">
+                                    <stop offset="0%" stop-color="#F7F4EE"/>
+                                    <stop offset="55%" stop-color="#EAE3D5"/>
+                                    <stop offset="100%" stop-color="#D5CBB8"/>
+                                </linearGradient>
+                                <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#242422" stop-opacity="0.16"/>
+                                    <stop offset="100%" stop-color="#242422" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Ground Shadow -->
+                            <ellipse cx="180" cy="368" rx="85" ry="12" fill="url(#floorShadow)"/>
+
+                            <!-- Dried Pampas & Eucalyptus Stems -->
+                            <g stroke-linecap="round" fill="none">
+                                <!-- Stem 1 (Sage Eucalyptus) -->
+                                <path d="M175 160 Q150 95 115 48" stroke="#7A8B7C" stroke-width="2.5"/>
+                                <ellipse cx="138" cy="100" rx="11" ry="6" transform="rotate(-35 138 100)" fill="#8B9D8D"/>
+                                <ellipse cx="155" cy="85" rx="10" ry="5.5" transform="rotate(25 155 85)" fill="#7A8B7C"/>
+                                <ellipse cx="122" cy="75" rx="11" ry="6" transform="rotate(-40 122 75)" fill="#96A898"/>
+                                <ellipse cx="136" cy="58" rx="9" ry="5" transform="rotate(20 136 58)" fill="#7A8B7C"/>
+                                <ellipse cx="112" cy="46" rx="8" ry="4.5" transform="rotate(-25 112 46)" fill="#8B9D8D"/>
+
+                                <!-- Stem 2 (Golden Pampas Grass) -->
+                                <path d="M185 160 Q205 90 238 38" stroke="#C5A880" stroke-width="2.2"/>
+                                <path d="M210 85 C200 65, 218 42, 240 34 C236 58, 224 76, 210 85 Z" fill="#DFC9A6"/>
+                                <path d="M216 78 C228 66, 244 52, 246 38 C236 45, 224 60, 216 78 Z" fill="#D2B68C"/>
+
+                                <!-- Stem 3 (Minimal Terracotta Berry Twig) -->
+                                <path d="M180 160 Q182 105 176 55" stroke="#8C7A6B" stroke-width="2"/>
+                                <circle cx="176" cy="54" r="5" fill="#C86D51"/>
+                                <circle cx="187" cy="72" r="4.5" fill="#C86D51"/>
+                                <circle cx="168" cy="86" r="4.5" fill="#D88267"/>
+                            </g>
+
+                            <!-- Artisan Ceramic Vase Body -->
+                            <path d="M154 152 
+                                     L206 152 
+                                     C206 172, 202 184, 214 202 
+                                     C238 238, 246 292, 224 338 
+                                     C216 354, 204 364, 196 365 
+                                     L164 365 
+                                     C156 364, 144 354, 136 338 
+                                     C114 292, 122 238, 146 202 
+                                     C158 184, 154 172, 154 152 Z" 
+                                  fill="url(#heroVaseGrad)"/>
+
+                            <!-- Rim Lip Detail -->
+                            <rect x="151" y="149" width="58" height="6" rx="3" fill="#E3DAC9"/>
+                            
+                            <!-- Subtle Handcrafted Ceramic Ribbed Lines -->
+                            <path d="M137 265 Q180 272 223 265" stroke="#242422" stroke-opacity="0.06" stroke-width="1.5" fill="none"/>
+                            <path d="M134 282 Q180 289 226 282" stroke="#242422" stroke-opacity="0.06" stroke-width="1.5" fill="none"/>
+                            <path d="M136 299 Q180 306 224 299" stroke="#242422" stroke-opacity="0.06" stroke-width="1.5" fill="none"/>
+                        </svg>
+
+                        <!-- Floating Dimension Tag -->
+                        <div class="absolute bottom-5 right-5 bg-alabaster/95 backdrop-blur-sm px-4 py-2 rounded-2xl border border-charcoal/10 shadow-card text-xs sm:text-sm">
+                            <span class="text-muted">উচ্চতা:</span> <span class="font-semibold text-charcoal">৯.৫ ইঞ্চি</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KEY FEATURES SECTION ==================== -->
+    <section id="features" class="py-16 sm:py-24 bg-sand/50 border-y border-charcoal/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-sm font-semibold tracking-wider uppercase text-terracotta">বিশেষত্ব</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-charcoal">কেন আমাদের ফুলদানি সেরা?</h2>
+                <p class="text-muted text-base sm:text-lg">
+                    অপ্রয়োজনীয় চাকচিক্য বাদ দিয়ে আমরা গুরুত্ব দিয়েছি নিখুঁত গড়ন, টেকসই উপাদান এবং আভিজাত্যে।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-alabaster p-7 rounded-3xl border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-charcoal mb-2">হাতে তৈরি সিরামিক</h3>
+                    <p class="text-muted text-base leading-relaxed">
+                        উচ্চ তাপমাত্রায় পোড়ানো খাঁটি সিরামিক মাটি দিয়ে প্রতিটি ফুলদানি অত্যন্ত যত্নসহকারে হাতে তৈরি করা হয়।
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-alabaster p-7 rounded-3xl border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-sage/15 text-sage flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-charcoal mb-2">মিনিমালিস্ট ডিজাইন</h3>
+                    <p class="text-muted text-base leading-relaxed">
+                        সিম্পল ও নান্দনিক নকশা যা মডার্ন বা ক্লাসিক যেকোনো ইন্টেরিয়রের সাথে অনায়াসে মানিয়ে যায়।
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-alabaster p-7 rounded-3xl border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-charcoal/10 text-charcoal flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-charcoal mb-2">ওয়াটার-রেজিস্ট্যান্ট ফিনিশ</h3>
+                    <p class="text-muted text-base leading-relaxed">
+                        ভেতরের বিশেষ কোটিংয়ের কারণে পানি লিক করার কোনো ভয় নেই—তাজা ও শুকনো উভয় ফুলের জন্য উপযুক্ত।
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-alabaster p-7 rounded-3xl border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-charcoal mb-2">উপহারের জন্য সেরা</h3>
+                    <p class="text-muted text-base leading-relaxed">
+                        বিবাহ, হাউসওয়ার্মিং বা প্রিয়জনকে বিশেষ দিনে উপহার দেওয়ার জন্য এটি হতে পারে দারুণ একটি পছন্দ।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE COLOR SHOWCASE ==================== -->
+    <section id="showcase" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-sand/60 rounded-[2.5rem] p-6 sm:p-12 lg:p-16 border border-charcoal/5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Interactive Dynamic Vase Preview -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                        <div class="w-full max-w-sm aspect-square bg-alabaster rounded-3xl p-6 flex items-center justify-center shadow-card relative overflow-hidden">
+                            <!-- Subtle Background Circle Accent -->
+                            <div id="preview-bg-circle" class="w-56 h-56 rounded-full bg-sand/70 transition-colors duration-500"></div>
+
+                            <!-- Dynamic Interactive SVG Vase -->
+                            <svg viewBox="0 0 300 340" class="absolute inset-0 w-full h-full p-6" aria-label="কালার প্রিভিউ ফুলদানি">
+                                <defs>
+                                    <linearGradient id="dynamicVaseGrad" x1="0%" y1="0%" x2="100%" y2="15%">
+                                        <stop id="grad-stop-1" offset="0%" stop-color="#F7F4EE" class="vase-transition"/>
+                                        <stop id="grad-stop-2" offset="55%" stop-color="#EAE3D5" class="vase-transition"/>
+                                        <stop id="grad-stop-3" offset="100%" stop-color="#D5CBB8" class="vase-transition"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Shadow -->
+                                <ellipse cx="150" cy="306" rx="72" ry="10" fill="#242422" fill-opacity="0.12"/>
+
+                                <!-- Minimalist Dried Leaf Accent -->
+                                <path d="M150 120 Q130 65 102 32" stroke="#7A8B7C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="122" cy="72" rx="10" ry="5" transform="rotate(-35 122 72)" fill="#8B9D8D"/>
+                                <ellipse cx="136" cy="58" rx="9" ry="4.5" transform="rotate(25 136 58)" fill="#7A8B7C"/>
+                                <ellipse cx="108" cy="46" rx="9" ry="4.5" transform="rotate(-30 108 46)" fill="#96A898"/>
+
+                                <path d="M153 120 Q172 60 198 28" stroke="#C5A880" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M174 68 C166 50, 182 32, 200 26 C196 46, 186 60, 174 68 Z" fill="#DFC9A6"/>
+
+                                <!-- Vase Body -->
+                                <path d="M126 116 
+                                         L174 116 
+                                         C174 134, 170 144, 181 160 
+                                         C202 192, 210 240, 190 280 
+                                         C182 294, 172 302, 165 303 
+                                         L135 303 
+                                         C128 302, 118 294, 110 280 
+                                         C90 240, 98 192, 119 160 
+                                         C130 144, 126 134, 126 116 Z" 
+                                      fill="url(#dynamicVaseGrad)"/>
+
+                                <!-- Rim -->
+                                <rect id="dynamic-vase-rim" x="123" y="113" width="54" height="5.5" rx="2.75" fill="#E3DAC9" class="vase-transition"/>
+
+                                <!-- Subtle Texture Grooves -->
+                                <path d="M111 216 Q150 222 189 216" stroke="#242422" stroke-opacity="0.08" stroke-width="1.3" fill="none"/>
+                                <path d="M109 231 Q150 237 191 231" stroke="#242422" stroke-opacity="0.08" stroke-width="1.3" fill="none"/>
+                                <path d="M111 246 Q150 252 189 246" stroke="#242422" stroke-opacity="0.08" stroke-width="1.3" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Color Selection Controls & Specs -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-sm font-semibold text-terracotta uppercase tracking-wider">কালার কালেকশন</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mt-1">আপনার পছন্দের রঙ বেছে নিন</h2>
+                            <p class="text-muted text-base sm:text-lg mt-2">
+                                প্রতিটি রঙ প্রকৃতির মূল উপাদান থেকে অনুপ্রাণিত। নিচের রঙগুলোতে ক্লিক করে লাইভ প্রিভিউ দেখুন।
+                            </p>
+                        </div>
+
+                        <!-- Color Swatch Buttons -->
+                        <div class="space-y-3">
+                            <p class="text-sm font-medium text-charcoal">
+                                নির্বাচিত রঙ: <span id="selected-color-name" class="font-bold text-terracotta">অফ-হোয়াইট (Alabaster Matte)</span>
+                            </p>
+                            <div class="flex flex-wrap gap-3" id="color-swatches">
+                                <!-- Swatch 1: Off-White -->
+                                <button type="button" data-color="offwhite"
+                                    class="color-btn active flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 border-charcoal bg-alabaster text-charcoal font-medium transition-all shadow-sm">
+                                    <span class="w-5 h-5 rounded-full bg-[#EAE3D5] border border-charcoal/20"></span>
+                                    <span>অফ-হোয়াইট</span>
+                                </button>
+
+                                <!-- Swatch 2: Terracotta -->
+                                <button type="button" data-color="terracotta"
+                                    class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 border-transparent bg-alabaster/80 hover:bg-alabaster text-charcoal font-medium transition-all">
+                                    <span class="w-5 h-5 rounded-full bg-[#C86D51] border border-charcoal/20"></span>
+                                    <span>টেরাকোটা</span>
+                                </button>
+
+                                <!-- Swatch 3: Slate Grey -->
+                                <button type="button" data-color="slate"
+                                    class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 border-transparent bg-alabaster/80 hover:bg-alabaster text-charcoal font-medium transition-all">
+                                    <span class="w-5 h-5 rounded-full bg-[#525B64] border border-charcoal/20"></span>
+                                    <span>স্লেট গ্রে</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product Specifications Table -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-charcoal/10">
+                            <div>
+                                <p class="text-xs text-muted">উচ্চতা ও ব্যাস</p>
+                                <p class="text-base font-semibold text-charcoal">৯.৫" × ৪.৮"</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-muted">উপাদান</p>
+                                <p class="text-base font-semibold text-charcoal">১০০% সিরামিক</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-muted">ফিনিশিং</p>
+                                <p class="text-base font-semibold text-charcoal">সফট ম্যাট টেক্সচার</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#order" class="inline-flex items-center gap-2 text-terracotta hover:text-charcoal font-semibold text-base transition-colors">
+                                <span>এই রঙটি অর্ডার ফর্মে নির্বাচন করুন</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CUSTOMER REVIEWS SECTION ==================== -->
+    <section id="reviews" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">ক্রেতাদের ভালোবাসা ও মতামত</h2>
+                <p class="text-muted mt-2">আমাদের সন্তুষ্ট গ্রাহকদের কিছু অভিজ্ঞতা</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-alabaster p-6 rounded-3xl border border-charcoal/5 shadow-card">
+                    <div class="flex items-center gap-1 text-terracotta mb-3">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-charcoal/90 text-base leading-relaxed mb-4">
+                        "অফ-হোয়াইট ফুলদানিটা আমার ড্রয়িং রুমের টেবিলে রাখার পর পুরো লুকটাই বদলে গেছে। ফিনিশিং একদম প্রিমিয়াম।"
+                    </p>
+                    <div class="text-sm">
+                        <p class="font-bold text-charcoal">তাসনিয়া রহমান</p>
+                        <p class="text-muted">ধানমন্ডি, ঢাকা</p>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-alabaster p-6 rounded-3xl border border-charcoal/5 shadow-card">
+                    <div class="flex items-center gap-1 text-terracotta mb-3">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-charcoal/90 text-base leading-relaxed mb-4">
+                        "প্যাকেজিং এতটাই মজবুত ছিল যে কুরিয়ারে আসার পরও বিন্দুমাত্র ক্ষতি হয়নি। টেরাকোটা রঙটা বাস্তবে আরও সুন্দর।"
+                    </p>
+                    <div class="text-sm">
+                        <p class="font-bold text-charcoal">মাহমুদুল হাসান</p>
+                        <p class="text-muted">সিলেট সদর</p>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-alabaster p-6 rounded-3xl border border-charcoal/5 shadow-card">
+                    <div class="flex items-center gap-1 text-terracotta mb-3">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="text-charcoal/90 text-base leading-relaxed mb-4">
+                        "একদম সিম্পল এবং রুচিশীল ডিজাইন। আমি আমার এক বন্ধুকে গিফট করেছি, সে ভীষণ পছন্দ করেছে। ধন্যবাদ cleanfeatures।"
+                    </p>
+                    <div class="text-sm">
+                        <p class="font-bold text-charcoal">সাদিয়া আফরিন</p>
+                        <p class="text-muted">উত্তরা, ঢাকা</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. QUICK CHECKOUT / ORDER SECTION ==================== -->
+    <section id="order" class="py-16 sm:py-24 bg-sand/60 border-t border-charcoal/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-sm font-semibold text-terracotta uppercase tracking-wider">সহজ অর্ডার</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mt-1">আপনার অর্ডারটি নিশ্চিত করুন</h2>
+                <p class="text-muted mt-2">
+                    কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই। নিচের ফর্মটি পূরণ করুন, পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।
+                </p>
+            </div>
+
+            <!-- Order Card Container -->
+            <div class="bg-alabaster rounded-[2rem] p-6 sm:p-10 shadow-soft border border-charcoal/5">
+                
+                <!-- Order Form -->
+                <form id="checkout-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Customer Name -->
+                        <div>
+                            <label for="customer-name" class="block text-sm font-semibold text-charcoal mb-2">আপনার নাম *</label>
+                            <input type="text" id="customer-name" required placeholder="যেমন: রাফি আহমেদ"
+                                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-charcoal/15 text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta focus:bg-alabaster transition-colors">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="customer-phone" class="block text-sm font-semibold text-charcoal mb-2">মোবাইল নম্বর *</label>
+                            <input type="tel" id="customer-phone" required placeholder="যেমন: 017XXXXXXXX"
+                                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-charcoal/15 text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta focus:bg-alabaster transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div>
+                        <label for="customer-address" class="block text-sm font-semibold text-charcoal mb-2">সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+                        <textarea id="customer-address" rows="2" required placeholder="বাসা নং, রোড নং, এলাকা এবং জেলার নাম লিখুন..."
+                            class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-charcoal/15 text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta focus:bg-alabaster transition-colors"></textarea>
+                    </div>
+
+                    <!-- Variant & Quantity Selection -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <!-- Color Dropdown -->
+                        <div>
+                            <label for="order-color" class="block text-sm font-semibold text-charcoal mb-2">ফুলদানির রঙ</label>
+                            <select id="order-color"
+                                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-charcoal/15 text-charcoal focus:outline-none focus:border-terracotta focus:bg-alabaster transition-colors">
+                                <option value="অফ-হোয়াইট">অফ-হোয়াইট (Alabaster)</option>
+                                <option value="টেরাকোটা">টেরাকোটা (Terracotta)</option>
+                                <option value="স্লেট গ্রে">স্লেট গ্রে (Slate Grey)</option>
+                            </select>
+                        </div>
+
+                        <!-- Quantity Stepper -->
+                        <div>
+                            <label class="block text-sm font-semibold text-charcoal mb-2">পরিমাণ (পিস)</label>
+                            <div class="flex items-center justify-between px-4 py-2 rounded-xl bg-sand/40 border border-charcoal/15">
+                                <button type="button" id="qty-minus" aria-label="পরিমাণ কমান"
+                                    class="w-8 h-8 rounded-lg bg-alabaster text-charcoal font-bold hover:bg-charcoal hover:text-alabaster transition-colors flex items-center justify-center">
+                                    −
+                                </button>
+                                <span id="qty-display" class="text-lg font-bold text-charcoal">১</span>
+                                <button type="button" id="qty-plus" aria-label="পরিমাণ বাড়ান"
+                                    class="w-8 h-8 rounded-lg bg-alabaster text-charcoal font-bold hover:bg-charcoal hover:text-alabaster transition-colors flex items-center justify-center">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Zone Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold text-charcoal mb-2.5">ডেলিভারি এলাকা নির্বাচন করুন</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border border-charcoal/15 bg-sand/30 cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5 transition-all">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="delivery-zone" value="60" checked class="accent-terracotta w-4 h-4">
+                                    <span class="font-medium text-charcoal">ঢাকার ভেতরে</span>
+                                </div>
+                                <span class="font-semibold text-charcoal">৳৬০</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border border-charcoal/15 bg-sand/30 cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta/5 transition-all">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="delivery-zone" value="120" class="accent-terracotta w-4 h-4">
+                                    <span class="font-medium text-charcoal">ঢাকার বাইরে (সারা দেশ)</span>
+                                </div>
+                                <span class="font-semibold text-charcoal">৳১২০</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Live Price Summary Box -->
+                    <div class="bg-sand/60 rounded-2xl p-5 space-y-2.5 border border-charcoal/5">
+                        <div class="flex justify-between text-sm text-muted">
+                            <span>আর্টিজান সিরামিক ফুলদানি (<span id="summary-qty">১</span> টি × ৳১,৪৫০)</span>
+                            <span id="summary-subtotal" class="font-medium text-charcoal">৳১,৪৫০</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-muted">
+                            <span>ডেলিভারি চার্জ</span>
+                            <span id="summary-shipping" class="font-medium text-charcoal">৳৬০</span>
+                        </div>
+                        <div class="border-t border-charcoal/10 pt-2.5 flex justify-between items-center">
+                            <span class="text-base font-bold text-charcoal">সর্বমোট পরিশোধযোগ্য</span>
+                            <span id="summary-total" class="text-2xl font-bold text-terracotta">৳১,৫১০</span>
+                        </div>
+                    </div>
+
+                    <!-- Validation Error Banner (Hidden by default) -->
+                    <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium text-center">
+                        অনুগ্রহ করে আপনার নাম, সঠিক মোবাইল নম্বর এবং ঠিকানা পূরণ করুন।
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full bg-charcoal hover:bg-terracotta text-alabaster text-lg font-semibold py-4 rounded-2xl transition-all duration-300 shadow-soft flex items-center justify-center gap-2">
+                        <span>অর্ডার কনফার্ম করুন</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Confirmation Receipt State (Hidden until submitted) -->
+                <div id="order-receipt" class="hidden text-center py-6 space-y-6">
+                    <div class="w-16 h-16 rounded-full bg-sage/20 text-sage flex items-center justify-center mx-auto">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-sand text-charcoal">
+                            অর্ডার আইডি: #<span id="receipt-id">CF-1042</span>
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-charcoal pt-2">ধন্যবাদ! আপনার অর্ডারটি গৃহীত হয়েছে</h3>
+                        <p class="text-muted max-w-md mx-auto">
+                            আমাদের প্রতিনিধি শীঘ্রই আপনার মোবাইল নম্বরে কল করে অর্ডারটি কনফার্ম করবেন।
+                        </p>
+                    </div>
+
+                    <!-- Receipt Details Card -->
+                    <div class="max-w-md mx-auto bg-sand/60 rounded-2xl p-5 text-left space-y-2.5 text-sm border border-charcoal/5">
+                        <div class="flex justify-between">
+                            <span class="text-muted">ক্রেতার নাম:</span>
+                            <span id="receipt-name" class="font-semibold text-charcoal"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted">মোবাইল:</span>
+                            <span id="receipt-phone" class="font-semibold text-charcoal"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted">পণ্য ও রঙ:</span>
+                            <span id="receipt-variant" class="font-semibold text-charcoal"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted">ঠিকানা:</span>
+                            <span id="receipt-address" class="font-semibold text-charcoal text-right max-w-[200px]"></span>
+                        </div>
+                        <div class="border-t border-charcoal/10 pt-2 flex justify-between text-base">
+                            <span class="font-bold text-charcoal">মোট বিল (ক্যাশ অন ডেলিভারি):</span>
+                            <span id="receipt-total" class="font-bold text-terracotta"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="button" id="new-order-btn"
+                            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-charcoal/20 text-charcoal hover:bg-charcoal hover:text-alabaster text-sm font-medium transition-colors">
+                            আরেকটি অর্ডার করুন
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. MINIMALIST FOOTER ==================== -->
+    <footer class="bg-alabaster border-t border-charcoal/10 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Brand & Tagline -->
+                <div class="text-center md:text-left">
+                    <a href="#" class="font-brand text-xl font-bold tracking-tight text-charcoal">
+                        clean<span class="font-normal text-muted">features</span>
+                    </a>
+                    <p class="text-sm text-muted mt-1">সিম্পল ও নান্দনিক হোম ডেকোর কালেকশন।</p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-muted">
+                    <a href="tel:+8801700000000" class="hover:text-charcoal transition-colors">হেল্পলাইন: +৮৮০ ১৭০০-০০০০০০</a>
+                    <span>•</span>
+                    <a href="mailto:hello@cleanfeatures.com" class="hover:text-charcoal transition-colors">hello@cleanfeatures.com</a>
+                    <span>•</span>
+                    <span>বনানী, ঢাকা</span>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-charcoal/5 text-center text-xs text-muted">
+                © ২০২৬ <span class="font-brand font-medium text-charcoal">cleanfeatures</span>। সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Interactive Color Showcase Logic
+            const colorThemes = {
+                offwhite: {
+                    name: 'অফ-হোয়াইট (Alabaster Matte)',
+                    optionValue: 'অফ-হোয়াইট',
+                    stop1: '#F7F4EE',
+                    stop2: '#EAE3D5',
+                    stop3: '#D5CBB8',
+                    rim: '#E3DAC9',
+                    bgCircle: '#F2EDE4'
+                },
+                terracotta: {
+                    name: 'টেরাকোটা (Warm Terracotta)',
+                    optionValue: 'টেরাকোটা',
+                    stop1: '#DC856B',
+                    stop2: '#C86D51',
+                    stop3: '#A45138',
+                    rim: '#BA5E43',
+                    bgCircle: '#F5E4DE'
+                },
+                slate: {
+                    name: 'স্লেট গ্রে (Nordic Slate)',
+                    optionValue: 'স্লেট গ্রে',
+                    stop1: '#6D7782',
+                    stop2: '#525B64',
+                    stop3: '#3A4148',
+                    rim: '#485058',
+                    bgCircle: '#E5E8EB'
+                }
+            };
+
+            const colorBtns = document.querySelectorAll('.color-btn');
+            const selectedColorLabel = document.getElementById('selected-color-name');
+            const gradStop1 = document.getElementById('grad-stop-1');
+            const gradStop2 = document.getElementById('grad-stop-2');
+            const gradStop3 = document.getElementById('grad-stop-3');
+            const dynamicVaseRim = document.getElementById('dynamic-vase-rim');
+            const previewBgCircle = document.getElementById('preview-bg-circle');
+            const orderColorSelect = document.getElementById('order-color');
+
+            colorBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const colorKey = btn.getAttribute('data-color');
+                    const theme = colorThemes[colorKey];
+
+                    if (!theme) return;
+
+                    // Update active button styling
+                    colorBtns.forEach(b => {
+                        b.classList.remove('border-charcoal', 'shadow-sm');
+                        b.classList.add('border-transparent');
+                    });
+                    btn.classList.remove('border-transparent');
+                    btn.classList.add('border-charcoal', 'shadow-sm');
+
+                    // Update SVG Vase Colors
+                    gradStop1.setAttribute('stop-color', theme.stop1);
+                    gradStop2.setAttribute('stop-color', theme.stop2);
+                    gradStop3.setAttribute('stop-color', theme.stop3);
+                    dynamicVaseRim.setAttribute('fill', theme.rim);
+                    previewBgCircle.style.backgroundColor = theme.bgCircle;
+
+                    // Update Text Label & Sync with Order Dropdown
+                    selectedColorLabel.textContent = theme.name;
+                    orderColorSelect.value = theme.optionValue;
+                });
+            });
+
+            // 3. Bengali Number Converter & Live Price Calculator
+            const UNIT_PRICE = 1450;
+            let quantity = 1;
+            let shippingCost = 60;
+
+            const toBengaliDigits = (num) => {
+                const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+                return num.toString().replace(/\d/g, digit => bnDigits[digit]);
+            };
+
+            const formatBDT = (amount) => {
+                return '৳' + toBengaliDigits(amount.toLocaleString('en-US'));
+            };
+
+            const qtyDisplay = document.getElementById('qty-display');
+            const summaryQty = document.getElementById('summary-qty');
+            const summarySubtotal = document.getElementById('summary-subtotal');
+            const summaryShipping = document.getElementById('summary-shipping');
+            const summaryTotal = document.getElementById('summary-total');
+            const qtyMinus = document.getElementById('qty-minus');
+            const qtyPlus = document.getElementById('qty-plus');
+            const deliveryRadios = document.querySelectorAll('input[name="delivery-zone"]');
+
+            const updateOrderSummary = () => {
+                const subtotal = UNIT_PRICE * quantity;
+                const total = subtotal + shippingCost;
+
+                qtyDisplay.textContent = toBengaliDigits(quantity);
+                summaryQty.textContent = toBengaliDigits(quantity);
+                summarySubtotal.textContent = formatBDT(subtotal);
+                summaryShipping.textContent = formatBDT(shippingCost);
+                summaryTotal.textContent = formatBDT(total);
+            };
+
+            qtyMinus.addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity--;
+                    updateOrderSummary();
+                }
+            });
+
+            qtyPlus.addEventListener('click', () => {
+                if (quantity < 20) {
+                    quantity++;
+                    updateOrderSummary();
+                }
+            });
+
+            deliveryRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    shippingCost = parseInt(e.target.value, 10);
+                    updateOrderSummary();
+                });
+            });
+
+            // 4. Checkout Form Submission & Receipt State
+            const checkoutForm = document.getElementById('checkout-form');
+            const orderReceipt = document.getElementById('order-receipt');
+            const formError = document.getElementById('form-error');
+            const newOrderBtn = document.getElementById('new-order-btn');
+
+            checkoutForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('customer-name').value.trim();
+                const phone = document.getElementById('customer-phone').value.trim();
+                const address = document.getElementById('customer-address').value.trim();
+                const selectedColor = orderColorSelect.value;
+
+                if (!name || phone.length < 10 || !address) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+
+                // Populate Receipt
+                const randomId = 'CF-' + toBengaliDigits(Math.floor(1000 + Math.random() * 9000));
+                const totalBill = (UNIT_PRICE * quantity) + shippingCost;
+
+                document.getElementById('receipt-id').textContent = randomId;
+                document.getElementById('receipt-name').textContent = name;
+                document.getElementById('receipt-phone').textContent = phone;
+                document.getElementById('receipt-variant').textContent = `${selectedColor} (${toBengaliDigits(quantity)} টি)`;
+                document.getElementById('receipt-address').textContent = address;
+                document.getElementById('receipt-total').textContent = formatBDT(totalBill);
+
+                // Toggle View
+                checkoutForm.classList.add('hidden');
+                orderReceipt.classList.remove('hidden');
+                orderReceipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            newOrderBtn.addEventListener('click', () => {
+                checkoutForm.reset();
+                quantity = 1;
+                shippingCost = 60;
+                updateOrderSummary();
+                orderReceipt.classList.add('hidden');
+                checkoutForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
